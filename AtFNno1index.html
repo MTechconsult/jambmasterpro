@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="adm-cred" content="">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAMBMaster Pro | Timed JAMB CBT Practice for Nigerian Students</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #05050f;
+  --ink2:   #0d0d1f;
+  --card:   #12122a;
+  --card2:  #1a1a35;
+  --border: rgba(255,255,255,0.07);
+  --text:   #e8eaf6;
+  --muted:  #8b8fba;
+  --green:  #00e676;
+  --gold:   #ffd600;
+  --blue:   #4f8ef7;
+  --purple: #9c5fff;
+  --red:    #ff4757;
+  --r: 18px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Cabinet Grotesk',sans-serif;
+  background:var(--ink);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.4;
+}
+
+/* ── BACKGROUND MESH ── */
+.bg-mesh{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 900px 700px at 15% 10%, rgba(79,142,247,0.09) 0%,transparent 70%),
+    radial-gradient(ellipse 700px 600px at 85% 90%, rgba(156,95,255,0.08) 0%,transparent 70%),
+    radial-gradient(ellipse 500px 500px at 50% 50%, rgba(0,230,118,0.04) 0%,transparent 70%);
+}
+
+/* ── SCROLLING TICKER ── */
+.ticker-wrap{
+  background:linear-gradient(90deg,var(--green),#00c853);
+  padding:10px 0;overflow:hidden;position:relative;z-index:10;
+}
+.ticker-track{
+  display:flex;gap:0;white-space:nowrap;
+  animation:ticker 25s linear infinite;
+}
+.ticker-item{
+  font-family:'Cabinet Grotesk',sans-serif;font-weight:700;
+  font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+  color:#000;padding:0 28px;
+}
+.ticker-item span{opacity:.5;margin-right:28px;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  padding:16px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(5,5,15,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Clash Display',sans-serif;font-weight:700;font-size:20px;
+}
+.nav-logo-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--green),#00c853);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.nav-badge{
+  background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);
+  color:var(--green);font-size:11px;font-weight:700;padding:4px 10px;
+  border-radius:100px;letter-spacing:1px;text-transform:uppercase;
+}
+.nav-cta{
+  background:var(--green);color:#000;
+  font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:13px;
+  padding:10px 24px;border-radius:100px;border:none;cursor:pointer;
+  transition:all .2s;letter-spacing:.3px;text-decoration:none;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,230,118,.4);}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:1;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:80px 24px 60px;
+  flex-direction:column;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,214,0,.08);border:1px solid rgba(255,214,0,.2);
+  color:var(--gold);font-size:12px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;padding:8px 18px;border-radius:100px;
+  margin-bottom:32px;animation:fadeUp .6s ease both;
+}
+.hero-eyebrow::before{content:'★';font-size:10px;}
+
+h1.hero-h1{
+  font-family:'Clash Display',sans-serif;font-weight:700;
+  font-size:clamp(38px,6.5vw,88px);line-height:1.04;
+  margin-bottom:28px;max-width:900px;
+  animation:fadeUp .6s .1s ease both;
+}
+h1.hero-h1 .line1{display:block;color:#fff;}
+h1.hero-h1 .line2{
+  display:block;
+  background:linear-gradient(90deg,var(--green) 0%,#a8ff78 50%,var(--gold) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 4s ease-in-out infinite;background-size:200%;
+}
+@keyframes shimmer{0%,100%{background-position:0%}50%{background-position:100%}}
+
+.hero-sub{
+  font-size:clamp(16px,2vw,20px);color:var(--muted);
+  max-width:620px;line-height:1.75;margin-bottom:48px;font-weight:400;
+  animation:fadeUp .6s .2s ease both;
+}
+.hero-sub strong{color:var(--text);}
+
+.hero-proof-row{
+  display:flex;align-items:center;justify-content:center;gap:32px;
+  flex-wrap:wrap;margin-bottom:56px;
+  animation:fadeUp .6s .3s ease both;
+}
+.proof-item{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);}
+.proof-dot{width:6px;height:6px;border-radius:50%;background:var(--green);}
+
+.hero-cta-row{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .6s .35s ease both;margin-bottom:64px;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--green),#00c853);
+  color:#000;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;
+  font-size:17px;padding:18px 40px;border-radius:100px;border:none;
+  cursor:pointer;transition:all .25s;letter-spacing:.3px;
+  box-shadow:0 8px 40px rgba(0,230,118,.35);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 50px rgba(0,230,118,.5);}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);
+  color:var(--text);font-family:'Cabinet Grotesk',sans-serif;font-weight:700;
+  font-size:17px;padding:18px 36px;border-radius:100px;cursor:pointer;
+  transition:all .25s;letter-spacing:.3px;
+}
+.btn-secondary:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);}
+
+/* Floating score badge */
+.score-float{
+  display:inline-flex;flex-direction:column;align-items:center;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:20px 32px;
+  animation:fadeUp .6s .45s ease both;
+  position:relative;overflow:hidden;
+}
+.score-float::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,230,118,.05),transparent);
+}
+.score-float-top{font-size:13px;color:var(--muted);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase;}
+.score-nums{display:flex;align-items:center;gap:16px;}
+.score-pill{
+  font-family:'Clash Display',sans-serif;font-weight:700;font-size:32px;
+  padding:6px 20px;border-radius:12px;
+}
+.score-pill.s1{background:rgba(79,142,247,.15);color:var(--blue);}
+.score-pill.s2{background:rgba(0,230,118,.15);color:var(--green);}
+.score-arrow{font-size:20px;color:var(--muted);}
+.score-float-sub{font-size:12px;color:var(--muted);margin-top:10px;}
+
+/* ── PROBLEM SECTION ── */
+.problem{
+  padding:100px 24px;text-align:center;
+  background:linear-gradient(180deg,transparent,rgba(255,71,87,.03),transparent);
+}
+.section-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:16px;
+}
+h2.section-title{
+  font-family:'Clash Display',sans-serif;font-weight:700;
+  font-size:clamp(28px,4vw,52px);line-height:1.15;
+  margin-bottom:20px;max-width:700px;margin-left:auto;margin-right:auto;
+}
+.section-sub{
+  font-size:17px;color:var(--muted);max-width:560px;
+  margin:0 auto 56px;line-height:1.7;
+}
+.problem-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;max-width:900px;margin:0 auto;
+}
+.problem-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:28px 24px;text-align:left;
+  border-left:3px solid var(--red);
+  transition:transform .2s;
+}
+.problem-card:hover{transform:translateY(-4px);}
+.problem-icon{font-size:28px;margin-bottom:12px;}
+.problem-title{font-family:'Clash Display',sans-serif;font-size:16px;font-weight:600;margin-bottom:8px;}
+.problem-text{font-size:14px;color:var(--muted);line-height:1.65;}
+
+/* ── SOLUTION SECTION ── */
+.solution{padding:100px 24px;text-align:center;}
+.solution-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;max-width:1000px;margin:0 auto;
+}
+.sol-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:32px 24px;text-align:left;
+  position:relative;overflow:hidden;transition:all .25s;
+}
+.sol-card:hover{border-color:rgba(0,230,118,.3);transform:translateY(-4px);}
+.sol-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--green),var(--blue));
+  opacity:0;transition:opacity .25s;
+}
+.sol-card:hover::before{opacity:1;}
+.sol-icon{
+  width:48px;height:48px;border-radius:14px;
+  background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.2);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  margin-bottom:16px;
+}
+.sol-title{font-family:'Clash Display',sans-serif;font-size:17px;font-weight:600;margin-bottom:10px;}
+.sol-text{font-size:14px;color:var(--muted);line-height:1.65;}
+
+/* ── SOCIAL PROOF ── */
+.proof{padding:100px 24px;background:linear-gradient(180deg,transparent,rgba(0,230,118,.02),transparent);}
+.stars{color:var(--gold);font-size:16px;margin-bottom:12px;letter-spacing:2px;}
+.testimonials{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;max-width:1000px;margin:0 auto;
+}
+.testi{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:28px 24px;position:relative;
+}
+.testi::before{
+  content:'"';position:absolute;top:16px;right:20px;
+  font-size:60px;color:rgba(255,255,255,.04);font-family:serif;line-height:1;
+}
+.testi-text{font-size:15px;line-height:1.7;margin-bottom:20px;color:var(--text);}
+.testi-name{font-weight:700;font-size:14px;}
+.testi-sub{font-size:12px;color:var(--muted);margin-top:3px;}
+.testi-score{
+  display:inline-block;background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.2);
+  color:var(--green);font-size:11px;font-weight:700;padding:3px 10px;
+  border-radius:100px;margin-top:6px;
+}
+
+/* ── STATS ROW ── */
+.stats-strip{
+  padding:60px 24px;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.stats-inner{
+  display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:0;max-width:900px;margin:0 auto;
+}
+.stat-block{
+  flex:1;min-width:160px;text-align:center;
+  padding:20px 24px;border-right:1px solid var(--border);
+}
+.stat-block:last-child{border-right:none;}
+.stat-n{
+  font-family:'Clash Display',sans-serif;font-size:42px;font-weight:700;
+  background:linear-gradient(135deg,var(--green),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:6px;
+}
+.stat-l{font-size:13px;color:var(--muted);}
+
+/* ── PRICING ── */
+.pricing{padding:100px 24px;text-align:center;}
+.pricing-title-tag{
+  background:linear-gradient(135deg,var(--green),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.pricing-sub-note{
+  font-size:14px;color:var(--muted);margin:0 auto 56px;max-width:500px;line-height:1.6;
+}
+.pricing-cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:24px;max-width:760px;margin:0 auto;
+}
+.price-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:24px;padding:40px 32px;text-align:left;
+  position:relative;overflow:hidden;transition:all .25s;
+}
+.price-card:hover{transform:translateY(-6px);}
+.price-card.featured{
+  border-color:rgba(0,230,118,.4);
+  background:linear-gradient(135deg,rgba(0,230,118,.06),var(--card));
+  box-shadow:0 0 60px rgba(0,230,118,.1),inset 0 1px 0 rgba(0,230,118,.15);
+}
+.price-card.featured2{
+  border-color:rgba(79,142,247,.4);
+  background:linear-gradient(135deg,rgba(79,142,247,.06),var(--card));
+  box-shadow:0 0 60px rgba(79,142,247,.1),inset 0 1px 0 rgba(79,142,247,.15);
+}
+.price-badge{
+  display:inline-block;font-size:10px;font-weight:800;
+  letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;
+  border-radius:100px;margin-bottom:20px;
+}
+.badge-green{background:rgba(0,230,118,.15);color:var(--green);border:1px solid rgba(0,230,118,.3);}
+.badge-blue{background:rgba(79,142,247,.15);color:var(--blue);border:1px solid rgba(79,142,247,.3);}
+.price-icon{font-size:36px;margin-bottom:16px;}
+.price-name{
+  font-family:'Clash Display',sans-serif;font-size:22px;font-weight:700;margin-bottom:8px;
+}
+.price-tagline{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:24px;}
+.price-amount{
+  font-family:'Clash Display',sans-serif;font-size:48px;font-weight:700;
+  margin-bottom:4px;
+}
+.price-currency{font-size:22px;vertical-align:super;}
+.price-period{font-size:14px;color:var(--muted);margin-bottom:28px;}
+.price-divider{height:1px;background:var(--border);margin-bottom:24px;}
+.price-features{list-style:none;margin-bottom:32px;}
+.price-features li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:14px;color:var(--muted);padding:7px 0;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.price-features li:last-child{border:none;}
+.price-features li .chk{
+  color:var(--green);font-size:14px;flex-shrink:0;margin-top:1px;
+}
+.price-features li strong{color:var(--text);}
+.price-btn{
+  width:100%;padding:16px;border-radius:12px;border:none;cursor:pointer;
+  font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:16px;
+  transition:all .25s;letter-spacing:.3px;
+}
+.price-btn-green{
+  background:linear-gradient(135deg,var(--green),#00c853);color:#000;
+  box-shadow:0 6px 28px rgba(0,230,118,.3);
+}
+.price-btn-green:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(0,230,118,.5);}
+.price-btn-blue{
+  background:linear-gradient(135deg,var(--blue),#6fa8ff);color:#fff;
+  box-shadow:0 6px 28px rgba(79,142,247,.3);
+}
+.price-btn-blue:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(79,142,247,.5);}
+.price-guarantee{
+  text-align:center;margin-top:32px;font-size:13px;color:var(--muted);
+}
+.price-guarantee strong{color:var(--text);}
+
+/* ── URGENCY BANNER ── */
+.urgency{
+  margin:0 auto;max-width:800px;
+  background:linear-gradient(135deg,rgba(255,214,0,.08),rgba(255,71,87,.08));
+  border:1px solid rgba(255,214,0,.2);border-radius:20px;
+  padding:28px 36px;text-align:center;margin-bottom:60px;
+}
+.urgency-title{
+  font-family:'Clash Display',sans-serif;font-size:20px;font-weight:700;
+  color:var(--gold);margin-bottom:8px;
+}
+.urgency-text{font-size:14px;color:var(--muted);line-height:1.6;}
+
+/* ── FAQ ── */
+.faq{padding:80px 24px;max-width:760px;margin:0 auto;}
+.faq-title{font-family:'Clash Display',sans-serif;font-size:32px;font-weight:700;text-align:center;margin-bottom:40px;}
+.faq-item{
+  border:1px solid var(--border);border-radius:14px;margin-bottom:12px;overflow:hidden;
+}
+.faq-q{
+  padding:20px 24px;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  font-weight:600;font-size:15px;transition:background .2s;
+}
+.faq-q:hover{background:rgba(255,255,255,.03);}
+.faq-icon{font-size:18px;color:var(--muted);transition:transform .3s;flex-shrink:0;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{
+  padding:0 24px;max-height:0;overflow:hidden;
+  transition:max-height .35s ease,padding .35s ease;
+  font-size:14px;color:var(--muted);line-height:1.75;
+}
+.faq-item.open .faq-a{max-height:200px;padding:0 24px 20px;}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);padding:40px 24px;text-align:center;
+}
+.footer-logo{
+  font-family:'Clash Display',sans-serif;font-weight:700;font-size:22px;
+  margin-bottom:12px;
+}
+.footer-text{font-size:13px;color:var(--muted);line-height:1.7;}
+.footer-links{display:flex;gap:24px;justify-content:center;margin-top:20px;flex-wrap:wrap;}
+.footer-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--text);}
+
+/* ── MODALS ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);
+  z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{
+  background:var(--card);border:1px solid var(--border);border-radius:24px;
+  padding:40px 36px;max-width:440px;width:100%;
+  transform:translateY(30px) scale(.96);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+  position:relative;
+}
+.modal-overlay.open .modal{transform:translateY(0) scale(1);}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  background:rgba(255,255,255,.08);border:none;
+  color:var(--text);width:32px;height:32px;border-radius:50%;
+  cursor:pointer;font-size:16px;transition:background .2s;
+}
+.modal-close:hover{background:rgba(255,255,255,.15);}
+.modal-icon{font-size:40px;text-align:center;margin-bottom:16px;}
+.modal-title{
+  font-family:'Clash Display',sans-serif;font-size:24px;font-weight:700;
+  text-align:center;margin-bottom:8px;
+}
+.modal-sub{font-size:14px;color:var(--muted);text-align:center;margin-bottom:28px;line-height:1.6;}
+.modal-input-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px;}
+.modal-input{
+  width:100%;background:var(--card2);border:1px solid var(--border);
+  border-radius:12px;padding:14px 18px;color:var(--text);font-size:18px;
+  font-family:'Cabinet Grotesk',sans-serif;letter-spacing:2px;text-align:center;
+  transition:border-color .2s;outline:none;font-weight:700;
+  text-transform:uppercase;
+}
+.modal-input:focus{border-color:var(--green);}
+.modal-input::placeholder{letter-spacing:1px;font-size:13px;font-weight:400;color:var(--muted);text-transform:none;}
+.modal-submit{
+  width:100%;padding:16px;border-radius:12px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--green),#00c853);color:#000;
+  font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:16px;
+  margin-top:16px;transition:all .25s;
+  box-shadow:0 6px 28px rgba(0,230,118,.3);
+}
+.modal-submit:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(0,230,118,.5);}
+.modal-error{
+  background:rgba(255,71,87,.1);border:1px solid rgba(255,71,87,.3);
+  border-radius:10px;padding:10px 14px;font-size:13px;color:var(--red);
+  margin-top:12px;text-align:center;display:none;
+}
+.modal-note{font-size:12px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.6;}
+.modal-note a{color:var(--blue);text-decoration:none;}
+
+/* online pay modal */
+.pay-method-row{display:flex;gap:12px;margin-bottom:20px;}
+.pay-method-btn{
+  flex:1;padding:14px 10px;border-radius:12px;border:2px solid var(--border);
+  background:var(--card2);color:var(--text);cursor:pointer;
+  font-family:'Cabinet Grotesk',sans-serif;font-size:13px;font-weight:600;
+  text-align:center;transition:all .2s;
+}
+.pay-method-btn:hover,.pay-method-btn.active{border-color:var(--blue);background:rgba(79,142,247,.1);color:var(--blue);}
+.pay-method-icon{font-size:22px;display:block;margin-bottom:6px;}
+
+/* ── LOADING SCREEN ── */
+.loading-screen{
+  position:fixed;inset:0;background:var(--ink);
+  z-index:2000;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:0;
+  opacity:0;pointer-events:none;transition:opacity .4s;
+}
+.loading-screen.show{opacity:1;pointer-events:all;}
+.loading-logo-ring{
+  position:relative;width:100px;height:100px;margin-bottom:32px;
+}
+.ring-outer{
+  position:absolute;inset:0;border-radius:50%;
+  border:3px solid rgba(0,230,118,.15);
+  border-top-color:var(--green);
+  animation:spin 1s linear infinite;
+}
+.ring-inner{
+  position:absolute;inset:12px;border-radius:50%;
+  border:2px solid rgba(79,142,247,.15);
+  border-top-color:var(--blue);
+  animation:spin .7s linear infinite reverse;
+}
+.ring-center{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-title{
+  font-family:'Clash Display',sans-serif;font-size:22px;font-weight:700;
+  margin-bottom:10px;text-align:center;
+}
+.loading-step{
+  font-size:14px;color:var(--muted);margin-bottom:32px;text-align:center;
+  min-height:20px;transition:opacity .3s;
+}
+.loading-bar-wrap{
+  width:280px;height:4px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden;
+}
+.loading-bar{
+  height:100%;background:linear-gradient(90deg,var(--green),var(--blue));
+  border-radius:100px;width:0%;transition:width .4s ease;
+}
+.loading-dots{
+  display:flex;gap:8px;margin-top:24px;
+}
+.loading-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--green);opacity:.3;
+  animation:dotPulse 1.4s ease-in-out infinite;
+}
+.loading-dot:nth-child(2){animation-delay:.2s;}
+.loading-dot:nth-child(3){animation-delay:.4s;}
+@keyframes dotPulse{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.loading-access-badge{
+  margin-top:24px;padding:10px 24px;
+  background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.2);
+  border-radius:100px;font-size:13px;color:var(--green);font-weight:700;
+  display:none;letter-spacing:.5px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:14px 20px;}
+  .hero{padding:60px 20px 40px;}
+  .stat-block{border-right:none;border-bottom:1px solid var(--border);}
+  .stat-block:last-child{border-bottom:none;}
+  .modal{padding:28px 22px;}
+  .urgency{padding:24px 20px;margin:0 16px 48px;}
+}
+@media(max-width:480px){
+  .hero-cta-row{flex-direction:column;align-items:center;}
+  .btn-primary,.btn-secondary{width:100%;max-width:340px;justify-content:center;}
+  .pay-method-row{flex-direction:column;}
+}
+
+/* scrollbar */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--ink);}
+::-webkit-scrollbar-thumb{background:var(--card2);border-radius:3px;}
+@media (max-width:480px){nav{padding-left:12px!important;padding-right:12px!important;gap:8px;}.nav-logo{font-size:15px!important;}.nav-badge{font-size:9px!important;letter-spacing:0!important;padding:4px 8px!important;}.nav-cta{font-size:11px!important;padding:8px 10px!important;}}
+.fab-hint,.contact-fab{--green:#00c853;--navy:#0a0f2e;--card:#161b44;--card2:#1e2455;--text:#e8eaf6;--muted:#9fa8da;--border:rgba(159,168,218,0.15);--accent:#536dfe;--accent2:#7c4dff;--radius:16px;}
+/* ─── CONTACT TAB ─── */
+  .contact-fab {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  }
+  .contact-fab-btn {
+    width: 54px; height: 54px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(83,109,254,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-size: 22px;
+  }
+  .contact-fab-btn:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(83,109,254,0.7); }
+
+  .contact-panel {
+    position: absolute; bottom: 66px; right: 0;
+    width: 300px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 24px 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    transform: scale(0.85) translateY(20px); opacity: 0;
+    transform-origin: bottom right;
+    transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    pointer-events: none;
+  }
+  .contact-panel.open {
+    transform: scale(1) translateY(0); opacity: 1; pointer-events: all;
+  }
+  .contact-panel-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 6px;
+  }
+  .contact-panel-header .cp-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .contact-panel-header h4 {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 15px;
+  }
+  .contact-panel-header p { font-size: 11px; color: var(--muted); }
+  .cp-divider { height: 1px; background: var(--border); margin: 14px 0; }
+  .cp-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.5px; color: var(--muted); margin-bottom: 10px;
+    font-family: 'Syne', sans-serif;
+  }
+  .cp-link {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 14px; border-radius: 12px; text-decoration: none;
+    border: 1px solid var(--border); background: var(--card2);
+    margin-bottom: 8px; transition: all 0.2s; color: var(--text);
+  }
+  .cp-link:hover { border-color: var(--accent); background: rgba(83,109,254,0.1); transform: translateX(3px); }
+  .cp-link:last-child { margin-bottom: 0; }
+  .cp-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .cp-icon.fb { background: #1877f220; }
+  .cp-icon.wa { background: #25d36620; }
+  .cp-icon.x  { background: #ffffff15; }
+  .cp-text { flex: 1; }
+  .cp-text strong { font-size: 13px; font-weight: 600; display: block; }
+  .cp-text span { font-size: 11px; color: var(--muted); }
+  .cp-arrow { font-size: 12px; color: var(--muted); }
+  .cp-badge {
+    display: inline-block; font-size: 9px; font-weight: 700;
+    background: var(--green); color: #000; padding: 2px 7px;
+    border-radius: 100px; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+
+  /* ─── ARROW HINT ─── */
+  .fab-hint {
+    position: fixed; bottom: 36px; right: 92px; z-index: 998;
+    display: flex; align-items: center; gap: 10px;
+    animation: hintFloat 2s ease-in-out infinite;
+    cursor: pointer;
+  }
+  .fab-hint-bubble {
+    background: white; color: #0a0f2e;
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 12px; padding: 8px 14px; border-radius: 100px;
+    white-space: nowrap; letter-spacing: 0.3px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    position: relative;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .fab-hint:hover .fab-hint-bubble {
+    background: #536dfe; color: white;
+    transform: scale(1.05);
+    box-shadow: 0 6px 28px rgba(83,109,254,0.5);
+  }
+  .fab-hint:hover .fab-hint-bubble::after {
+    border-left-color: #536dfe;
+  }
+  .fab-hint-bubble::after {
+    content: '';
+    position: absolute; right: -7px; top: 50%;
+    transform: translateY(-50%);
+    border: 7px solid transparent;
+    border-left-color: white;
+    border-right: none;
+    transition: border-left-color 0.2s;
+  }
+  .fab-hint-arrow {
+    display: flex; align-items: center;
+    animation: arrowPulse 0.6s ease-in-out infinite alternate;
+  }
+  .fab-hint-arrow svg {
+    filter: drop-shadow(0 2px 6px rgba(83,109,254,0.6));
+  }
+  @keyframes hintFloat {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-6px); }
+  }
+  @keyframes arrowPulse {
+    from { transform: translateX(0px); }
+    to   { transform: translateX(5px); }
+  }
+  .fab-hint.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+
+<!-- TICKER -->
+<div data-tk="k1" data-tg="Page" data-tn="Top moving bar" class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">🏆 JAMBMaster Pro <span>•</span></span>
+    <span class="ticker-item">Score 250+ to 300+ in One Sitting <span>•</span></span>
+    <span class="ticker-item">460 JAMB-Style Practice Questions <span>•</span></span>
+    <span class="ticker-item">JAMB CBT Format <span>•</span></span>
+    <span class="ticker-item">Step-by-Step Workings <span>•</span></span>
+    <span class="ticker-item">Instant Access After Payment <span>•</span></span>
+    <span class="ticker-item">🏆 JAMBMaster Pro <span>•</span></span>
+    <span class="ticker-item">Score 250+ to 300+ in One Sitting <span>•</span></span>
+    <span class="ticker-item">460 JAMB-Style Practice Questions <span>•</span></span>
+    <span class="ticker-item">JAMB CBT Format <span>•</span></span>
+    <span class="ticker-item">Step-by-Step Workings <span>•</span></span>
+    <span class="ticker-item">Instant Access After Payment <span>•</span></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🏆</div>
+    JAMBMaster Pro
+  </div>
+  <div data-eid="e1" data-tk="k2" data-tg="Page" data-tn="MTech badge in header" class="nav-badge">MTech Concept Solutions</div>
+  <a class="nav-cta" onclick="openPayModal()"><span data-eid="e2">Get Access Now →</span></a>
+</nav>
+
+<!-- ══════════════ HERO -->
+<section class="hero">
+  <div data-eid="e3" class="hero-eyebrow">Timed JAMB CBT Practice for Nigerian Students</div>
+
+  <h1 class="hero-h1">
+    <span data-eid="e4" class="line1">Stop Guessing. Start</span>
+    <span data-eid="e5" class="line2">Scoring 300+</span>
+  </h1>
+
+  <p data-eid="e6" class="hero-sub">
+    Every student who fails JAMB had one thing in common:
+    <strong>they practiced the wrong way.</strong>
+    JAMBMaster Pro gives you the exact CBT environment, JAMB-style practice questions, and clear explanations you need to walk into that exam hall with <strong>total confidence.</strong>
+  </p>
+
+  <div data-tk="k3" data-tg="Hero" data-tn="Highlights row" class="hero-proof-row">
+    <div class="proof-item"><div class="proof-dot"></div><span data-eid="e7">460 Practice Questions</span></div>
+    <div class="proof-item"><div class="proof-dot"></div><span data-eid="e8">11 Subjects</span></div>
+    <div class="proof-item"><div class="proof-dot"></div><span data-eid="e9">180-Question Exam Format</span></div>
+    <div class="proof-item"><div class="proof-dot"></div><span data-eid="e10">Step-by-Step Workings</span></div>
+  </div>
+
+  <div class="hero-cta-row">
+    <button class="btn-primary" onclick="openPayModal()">
+      <span data-eid="e11">🔑 Buy with Access PIN</span>
+    </button>
+    <a data-tk="k4" data-tg="Hero" data-tn="WhatsApp button" class="btn-secondary" href="https://wa.link/88j8u4" target="_blank">
+      <span data-eid="e12">💬 Contact Us on WhatsApp</span>
+    </a>
+  </div>
+
+  <div data-tk="k5" data-tg="Hero" data-tn="Target score box" class="score-float">
+    <div data-eid="e13" class="score-float-top">Your target score</div>
+    <div class="score-nums">
+      <div class="score-pill s1">250+</div>
+      <div class="score-arrow">→</div>
+      <div class="score-pill s2">300+</div>
+    </div>
+    <div data-eid="e14" class="score-float-sub">with consistent, timed practice</div>
+  </div>
+</section>
+
+<!-- ══════════════ PROBLEM -->
+<section data-tk="k6" data-tg="Sections" data-tn="Problem section" class="problem">
+  <div data-eid="e15" class="section-eyebrow">The Hard Truth</div>
+  <h2 data-eid="e16" class="section-title reveal">Why Most Students Score Below 200 in JAMB</h2>
+  <p data-eid="e17" class="section-sub reveal">It's not because they're not smart. It's because nobody showed them how to prepare the right way.</p>
+
+  <div class="problem-grid">
+    <div data-tk="k7" data-tg="Problem cards" class="problem-card reveal">
+      <div class="problem-icon">😰</div>
+      <div data-eid="e18" class="problem-title">The CBT Interface Shocks Them</div>
+      <div data-eid="e19" class="problem-text">They've never practiced on a real CBT-style platform. When they see the timer ticking, they freeze. Time runs out. Marks are lost.</div>
+    </div>
+    <div data-tk="k8" data-tg="Problem cards" class="problem-card reveal">
+      <div class="problem-icon">📚</div>
+      <div data-eid="e20" class="problem-title">Reading Textbooks Is Not Enough</div>
+      <div data-eid="e21" class="problem-text">JAMB questions are tricky and specific. Reading alone without practicing past questions is like training for a race by reading about running.</div>
+    </div>
+    <div data-tk="k9" data-tg="Problem cards" class="problem-card reveal">
+      <div class="problem-icon">❌</div>
+      <div data-eid="e22" class="problem-title">Wrong Answers Teach Nothing</div>
+      <div data-eid="e23" class="problem-text">Most practice tools just mark you wrong and move on. You never learn WHY the answer is wrong. The same mistake happens again and again.</div>
+    </div>
+    <div data-tk="k10" data-tg="Problem cards" class="problem-card reveal">
+      <div class="problem-icon">⏰</div>
+      <div data-eid="e24" class="problem-title">No Time Management Practice</div>
+      <div data-eid="e25" class="problem-text">JAMB gives you 2 hours for 180 questions. That's 40 seconds per question. If you've never practiced under that pressure, you'll fail, even if you know the answers.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SOLUTION -->
+<section data-tk="k11" data-tg="Sections" data-tn="Solution section" class="solution">
+  <div data-eid="e26" class="section-eyebrow">The Solution</div>
+  <h2 data-eid="e27" class="section-title reveal">JAMBMaster Pro Was Built to <span style="color:var(--green)">Fix Every One</span> of Those Problems</h2>
+  <p data-eid="e28" class="section-sub reveal">This is not just a quiz app. This is a complete JAMB preparation system, engineered to get you to 300+.</p>
+
+  <div class="solution-grid">
+    <div data-tk="k12" data-tg="Feature cards" class="sol-card reveal">
+      <div class="sol-icon">⏱️</div>
+      <div data-eid="e29" class="sol-title">Real JAMB CBT Timer</div>
+      <div data-eid="e30" class="sol-text">Practice with the exact same 2-hour countdown. Your brain learns to work fast, stay calm, and manage time like a pro, before exam day.</div>
+    </div>
+    <div data-tk="k13" data-tg="Feature cards" class="sol-card reveal">
+      <div class="sol-icon">📐</div>
+      <div data-eid="e31" class="sol-title">Step-by-Step Workings</div>
+      <div data-eid="e32" class="sol-text">Get every wrong answer explained in clear, simple steps, like a teacher sitting right beside you. You don't just see the answer, you understand it.</div>
+    </div>
+    <div data-tk="k14" data-tg="Feature cards" class="sol-card reveal">
+      <div class="sol-icon">📅</div>
+      <div data-eid="e33" class="sol-title">460 JAMB-Style Practice Questions</div>
+      <div data-eid="e34" class="sol-text">460 JAMB-style practice questions across 11 subjects, written to follow the JAMB syllabus and format, with explanations for every answer.</div>
+    </div>
+    <div data-tk="k15" data-tg="Feature cards" class="sol-card reveal">
+      <div class="sol-icon">🎯</div>
+      <div data-eid="e35" class="sol-title">Your Exact Subject Combo</div>
+      <div data-eid="e36" class="sol-text">Science, Arts, Commercial and Social Science: select your combination and practice only the subjects that count for your course. No wasted time.</div>
+    </div>
+    <div data-tk="k16" data-tg="Feature cards" class="sol-card reveal">
+      <div class="sol-icon">💡</div>
+      <div data-eid="e37" class="sol-title">Instant Answer Explanations</div>
+      <div data-eid="e38" class="sol-text">The moment you pick a wrong answer, the correct one appears with a full explanation. You learn in real-time, not after the exam is over.</div>
+    </div>
+    <div data-tk="k17" data-tg="Feature cards" class="sol-card reveal">
+      <div class="sol-icon">🏆</div>
+      <div data-eid="e39" class="sol-title">Score Tracking & Review</div>
+      <div data-eid="e40" class="sol-text">See your score out of 400 after every session, review every wrong answer, and track your growth from your first practice to exam day.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ STATS -->
+<div data-tk="k18" data-tg="Sections" data-tn="Numbers strip" class="stats-strip reveal">
+  <div class="stats-inner">
+    <div data-tk="k19" data-tg="Number blocks" class="stat-block">
+      <div data-eid="e41" class="stat-n">460</div>
+      <div data-eid="e42" class="stat-l">JAMB-Style Practice Questions</div>
+    </div>
+    <div data-tk="k20" data-tg="Number blocks" class="stat-block">
+      <div data-eid="e43" class="stat-n">11</div>
+      <div data-eid="e44" class="stat-l">Subjects Covered</div>
+    </div>
+    <div data-tk="k21" data-tg="Number blocks" class="stat-block">
+      <div data-eid="e45" class="stat-n">180</div>
+      <div data-eid="e46" class="stat-l">Questions per Exam</div>
+    </div>
+    <div data-tk="k22" data-tg="Number blocks" class="stat-block">
+      <div data-eid="e47" class="stat-n">2 hrs</div>
+      <div data-eid="e48" class="stat-l">Timed Like Real JAMB</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PRICING -->
+<section data-tk="k23" data-tg="Sections" data-tn="Pricing section" class="pricing">
+  <div data-eid="e49" class="section-eyebrow">Get Access Today</div>
+  <h2 data-eid="e50" class="section-title reveal">One Smart Investment. <span class="pricing-title-tag">A University Admission.</span></h2>
+  <p data-eid="e51" class="pricing-sub-note reveal">You spend thousands on lesson classes, textbooks, and transport. JAMBMaster Pro costs less than one day of lesson, and works 24/7.</p>
+
+  <!-- URGENCY -->
+  <div data-tk="k24" data-tg="Pricing" data-tn="Urgency box" class="urgency reveal">
+    <div data-eid="e52" class="urgency-title">⚠️ JAMB 2027 is Coming. Are You Ready?</div>
+    <div data-eid="e53" class="urgency-text">Every day you wait is a day your competitors are practicing. The students who get admission are not the smartest. They are the <strong style="color:var(--gold)">best prepared.</strong> Start today. Not tomorrow.</div>
+  </div>
+
+  <div class="pricing-cards" style="max-width:480px;">
+    <!-- PIN OPTION -->
+    <div class="price-card featured reveal">
+      <div data-eid="e54" class="price-badge badge-green">🔑 Access PIN</div>
+      <div class="price-icon">🏧</div>
+      <div data-eid="e55" class="price-name">Buy with PIN</div>
+      <div data-eid="e56" class="price-tagline">Contact MTech Concept Solutions directly on WhatsApp. Receive your unique access PIN and unlock the full platform instantly.</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+        <div data-eid="e57" class="price-amount"><span class="price-currency">₦</span>3,000</div>
+        <div data-eid="e58" data-tk="k25" data-tg="Pricing" data-tn="Old price (crossed out)" style="font-family:'Clash Display',sans-serif;font-size:22px;font-weight:700;color:var(--muted);text-decoration:line-through;opacity:.6;">₦5,000</div>
+      </div>
+      <div data-tk="k26" data-tg="Pricing" data-tn="Early access badge" style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,214,0,.1);border:1px solid rgba(255,214,0,.3);border-radius:100px;padding:5px 14px;margin-bottom:16px;">
+        <span data-eid="e59" style="font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.5px;">🔥 EARLY ACCESS PRICE: SAVE ₦2,000</span>
+      </div>
+      <div data-eid="e60" class="price-period">One-time payment · Direct access · No subscription · Limited time offer</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li data-tk="k27" data-tg="Price list"><span class="chk">✓</span> <span data-eid="e61">Full access to <strong>all 460 practice questions</strong></span></li>
+        <li data-tk="k28" data-tg="Price list"><span class="chk">✓</span> <span data-eid="e62"><strong>All 11 subjects</strong> covered</span></li>
+        <li data-tk="k29" data-tg="Price list"><span class="chk">✓</span> <span data-eid="e63">Step-by-step workings on every answer</span></li>
+        <li data-tk="k30" data-tg="Price list"><span class="chk">✓</span> <span data-eid="e64">Real JAMB CBT timer simulation</span></li>
+        <li data-tk="k31" data-tg="Price list"><span class="chk">✓</span> <span data-eid="e65">JAMB-style practice question bank</span></li>
+        <li data-tk="k32" data-tg="Price list"><span class="chk">✓</span> <span data-eid="e66"><strong>Direct access</strong>: use until exam day</span></li>
+        <li data-tk="k33" data-tg="Price list"><span class="chk">✓</span> <span data-eid="e67">Pay via <strong>WhatsApp, Bank Transfer or Cash</strong></span></li>
+      </ul>
+      <button class="price-btn price-btn-green" onclick="openPayModal()"><span data-eid="e68">Get My Access PIN →</span></button>
+      <a href="https://wa.link/88j8u4" target="_blank" style="display:block;text-align:center;margin-top:14px;font-size:13px;color:var(--muted);text-decoration:none;">
+        <span data-eid="e69">💬 Or contact us on WhatsApp to pay & get your PIN</span>
+      </a>
+    </div>
+  </div>
+
+  <div data-eid="e70" data-tk="k34" data-tg="Pricing" data-tn="Guarantee note" class="price-guarantee reveal">
+    🔒 <strong>100% Secure.</strong> Your payment is protected. Your access is guaranteed. Questions? Contact MTech Concept Solutions directly on WhatsApp.
+  </div>
+</section>
+
+<!-- ══════════════ FAQ -->
+<section data-tk="k35" data-tg="Sections" data-tn="FAQ section" class="faq">
+  <div data-eid="e71" class="faq-title reveal">Frequently Asked Questions</div>
+
+  <div data-tk="k36" data-tg="FAQ questions" class="faq-item reveal">
+    <div class="faq-q" onclick="toggleFaq(this)"><span data-eid="e72">What is a PIN and how does it work?</span> <span class="faq-icon">+</span></div>
+    <div data-eid="e73" class="faq-a">A PIN is a unique access code you receive after payment. Simply enter it on the platform and you're immediately redirected into your full JAMBMaster Pro account. It's fast, simple, and 100% secure.</div>
+  </div>
+  <div data-tk="k37" data-tg="FAQ questions" class="faq-item reveal">
+    <div class="faq-q" onclick="toggleFaq(this)"><span data-eid="e74">How do I get the PIN after paying?</span> <span class="faq-icon">+</span></div>
+    <div data-eid="e75" class="faq-a">After payment, your PIN is sent to you via WhatsApp or SMS from MTech Concept Solutions. If you pay online, it is displayed immediately on screen and also sent to your provided contact.</div>
+  </div>
+  <div data-tk="k38" data-tg="FAQ questions" class="faq-item reveal">
+    <div class="faq-q" onclick="toggleFaq(this)"><span data-eid="e76">Is this exactly like the real JAMB CBT?</span> <span class="faq-icon">+</span></div>
+    <div data-eid="e77" class="faq-a">Yes. The interface, the 2-hour countdown timer, the subject navigation, the question format: everything is modelled after the official JAMB CBT platform so you feel zero surprise on exam day.</div>
+  </div>
+  <div data-tk="k39" data-tg="FAQ questions" class="faq-item reveal">
+    <div class="faq-q" onclick="toggleFaq(this)"><span data-eid="e78">What subjects are available?</span> <span class="faq-icon">+</span></div>
+    <div data-eid="e79" class="faq-a">English Language (compulsory), Mathematics, Physics, Chemistry, Biology, Economics, Government, Literature, Accounting, Geography, and Commerce, covering all major JAMB combinations.</div>
+  </div>
+  <div data-tk="k40" data-tg="FAQ questions" class="faq-item reveal">
+    <div class="faq-q" onclick="toggleFaq(this)"><span data-eid="e80">Can I use it on my phone?</span> <span class="faq-icon">+</span></div>
+    <div data-eid="e81" class="faq-a">Absolutely. JAMBMaster Pro is fully optimised for mobile phones, tablets, and desktop computers. Practice anywhere, anytime.</div>
+  </div>
+  <div data-tk="k41" data-tg="FAQ questions" class="faq-item reveal">
+    <div class="faq-q" onclick="toggleFaq(this)"><span data-eid="e82">How long will I have access?</span> <span class="faq-icon">+</span></div>
+    <div data-eid="e83" class="faq-a">You get direct access. Pay once and use it as many times as you want, all the way until your JAMB exam and beyond.</div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER -->
+<footer data-tk="k42" data-tg="Sections" data-tn="Footer">
+  <div data-eid="e84" class="footer-logo">🏆 JAMBMaster Pro</div>
+  <div data-eid="e85" class="footer-text">
+    Built with 💚 by <strong>MTech Concept Solutions</strong>. Empowering Nigerian students to score higher.<br>
+    The smarter way to prepare for JAMB UTME.
+  </div>
+  <div class="footer-links">
+    <a href="https://wa.link/88j8u4" target="_blank">WhatsApp</a>
+  </div>
+  <div data-eid="e86" style="margin-top:24px;font-size:12px;color:rgba(139,143,186,.4);">© 2026 MTech Concept Solutions. All rights reserved.</div>
+</footer>
+
+<!-- ══════════════ PIN MODAL -->
+<div class="modal-overlay" id="pinModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('pinModal')">✕</button>
+    <div class="modal-icon">🔑</div>
+    <div class="modal-title">Enter Your Access PIN</div>
+    <div class="modal-sub">Enter the phone number you used to purchase and your PIN to unlock JAMBMaster Pro.</div>
+    <div class="modal-input-label">Your WhatsApp Number</div>
+    <input class="modal-input" id="phoneInput" type="tel" maxlength="25" placeholder="e.g. 08031234567" style="margin-bottom:14px;"/>
+    <div class="modal-input-label">Your Access PIN</div>
+    <input class="modal-input" id="pinInput" type="text" maxlength="25" placeholder="Enter your PIN code" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"/>
+    <div class="modal-error" id="pinError"></div>
+    <button class="modal-submit" onclick="verifyPin()">🚀 Unlock My Access</button>
+    <div class="modal-note">
+      Don't have a PIN yet? Contact MTech Concept Solutions on <a href="https://wa.link/88j8u4" target="_blank">WhatsApp</a> to purchase your PIN.<br><br>
+      Pay via <strong style="color:var(--text)">WhatsApp, Bank Transfer or Cash</strong>, then receive your PIN instantly.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ VERIFICATION CODE MODAL -->
+<div class="modal-overlay" id="verifyModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('verifyModal')">✕</button>
+    <div class="modal-icon">💬</div>
+    <div class="modal-title">First Time Setup</div>
+    <div class="modal-sub">This is a <strong>one-time approval</strong> to lock this app to your phone. After this, you will never need a code again, just your PIN.</div>
+
+    <button onclick="requestCode()" id="requestCodeBtn" style="
+      width:100%;padding:16px;margin:18px 0 10px;
+      background:linear-gradient(135deg,#25D366,#128C7E);
+      color:#fff;font-weight:700;font-size:15px;
+      border:none;border-radius:14px;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;gap:10px;">
+      💬 Send Me My Access Code on WhatsApp
+    </button>
+
+    <div id="codeHint" style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:18px;line-height:1.6;">
+      After clicking, your message is copied and WhatsApp will open. Paste and send it to MTech Concept Solutions and wait for your 6-digit code.
+    </div>
+
+    <div class="modal-input-label">Enter 6-Digit Code</div>
+    <input class="modal-input" id="codeInput" type="text" maxlength="6"
+      placeholder="e.g. 482916"
+      oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+      style="letter-spacing:6px;font-size:22px;text-align:center;font-weight:700;"/>
+    <div class="modal-error" id="codeError"></div>
+    <button class="modal-submit" onclick="verifyCode()" style="margin-top:14px;">✅ Confirm & Enter App</button>
+
+    <div class="modal-note" style="margin-top:14px;">
+      Code not received? <a href="https://wa.link/88j8u4" target="_blank">Contact MTech Concept Solutions on WhatsApp</a>
+    </div>
+  </div>
+</div>
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-logo-ring">
+    <div class="ring-outer"></div>
+    <div class="ring-inner"></div>
+    <div class="ring-center">🏆</div>
+  </div>
+  <div class="loading-title">Verifying Your Access...</div>
+  <div class="loading-step" id="loadingStep">Checking access PIN...</div>
+  <div class="loading-bar-wrap">
+    <div class="loading-bar" id="loadingBar"></div>
+  </div>
+  <div class="loading-dots">
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+  </div>
+  <div class="loading-access-badge" id="accessBadge">✅ Access Granted. Welcome!</div>
+  <a id="openAppLink" href="https://mtechconsult.github.io/JampPracticeApp/" target="_blank" rel="noopener" style="display:none;margin-top:18px;padding:14px 26px;border-radius:12px;background:#00e676;color:#04210f;font-weight:800;font-size:15px;text-decoration:none;">Tap here to open the app →</a>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  SELF-VALIDATING PIN SYSTEM
+//
+//  How it works:
+//  - Every PIN has a secret signature built into it
+//  - The landing page checks that signature instantly
+//  - Works on ANY device, ANY browser, ANYWHERE
+//  - No file updates. No copy-pasting. Ever.
+//
+//  ⚠️ KEEP THIS SECRET KEY PRIVATE — it must match
+//  the same key inside mtech-pin-manager.html
+// ══════════════════════════════════════════════════════
+
+const SECRET_KEY = 'MTechConcept2026JAMBPro@Nigeria#Secure!';
+
+const APP_URL = 'https://mtechconsult.github.io/JampPracticeApp/';
+
+// ── SHA-256 ──
+async function sha256(message) {
+  const msgBuffer = new TextEncoder().encode(message);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+  const hashArray  = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+// ── VALIDATE PIN — checks built-in signature against phone number ──
+async function isValidPin(pin, phone) {
+  pin = pin.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (pin.length < 10) return false;
+  const base = pin.slice(0, -8);
+  const sig  = pin.slice(-8);
+  const cleanPhone = phone.replace(/[^0-9]/g, '').slice(-8);
+  const expected = (await sha256(base + cleanPhone + SECRET_KEY)).substring(0, 8).toUpperCase();
+  return sig === expected;
+}
+
+// ══════════════════════════════════════════════════════
+//  ONE-TIME WHATSAPP APPROVAL SYSTEM
+//  - First time: buyer needs your approval code once
+//  - After approval: same phone goes straight in forever
+//  - Different phone: blocked until new PIN requested
+// ══════════════════════════════════════════════════════
+
+async function generateDailyCode(phone, pin) {
+  const today = new Date().toISOString().slice(0, 10);
+  const cleanPhone = phone.replace(/[^0-9]/g, '').slice(-8);
+  const raw = await sha256(cleanPhone + pin + today + SECRET_KEY);
+  const digits = raw.replace(/[^0-9]/g, '');
+  return digits.substring(0, 6).padEnd(6, String(raw.charCodeAt(0) % 10));
+}
+
+function isPinApprovedOnThisDevice(pin) {
+  try {
+    const key = '_jmp_approved_' + pin.slice(-8);
+    return localStorage.getItem(key) === 'yes';
+  } catch(e) { return false; }
+}
+
+function approvePinOnThisDevice(pin) {
+  try {
+    const key = '_jmp_approved_' + pin.slice(-8);
+    localStorage.setItem(key, 'yes');
+  } catch(e) {}
+}
+
+function openVerifyModal(phone, pin) {
+  // Check if already approved on this device
+  if (isPinApprovedOnThisDevice(pin)) {
+    // Already approved — go straight in
+    setTimeout(() => startLoadingSequence('returning'), 350);
+    return;
+  }
+  // First time on this device — need one-time approval
+  document.getElementById('verifyModal').classList.add('open');
+  setTimeout(() => document.getElementById('codeInput').focus(), 400);
+}
+
+async function requestCode() {
+  const phone = sessionStorage.getItem('_jmp_vphone') || '';
+  const pin   = sessionStorage.getItem('_jmp_vpin')   || '';
+  const today = new Date().toLocaleDateString('en-NG', {day:'2-digit', month:'short', year:'numeric'});
+  const msg   = `Hello MTech Concept Solutions! I just purchased JAMBMaster Pro and need my one-time access code.\n\nMy Number: ${phone}\nMy PIN: ${pin}\nDate: ${today}\n\nPlease send my 6-digit access code. Thank you!`;
+  // wa.link cannot carry a pre-filled message, so copy it for the buyer to paste
+  const note = document.getElementById('codeHint');
+  const showMsg = () => { note.style.whiteSpace = 'pre-line'; note.textContent = 'Copy and send this message:\n\n' + msg; };
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(msg).catch(showMsg);
+  } else {
+    showMsg();
+  }
+  window.open('https://wa.link/88j8u4', '_blank');
+}
+
+async function verifyCode() {
+  const phone    = sessionStorage.getItem('_jmp_vphone') || '';
+  const pin      = sessionStorage.getItem('_jmp_vpin')   || '';
+  const entered  = document.getElementById('codeInput').value.trim();
+  const errorEl  = document.getElementById('codeError');
+  const expected = await generateDailyCode(phone, pin);
+
+  if (!entered || entered.length < 6) {
+    errorEl.style.display = 'block';
+    errorEl.textContent = '⚠️ Please enter the 6-digit code.';
+    return;
+  }
+
+  if (entered !== expected) {
+    errorEl.style.display = 'block';
+    errorEl.innerHTML = `❌ Wrong code. Check the WhatsApp message and try again. <a href="https://wa.link/88j8u4" target="_blank" style="color:var(--blue);">Contact us</a>`;
+    document.getElementById('codeInput').value = '';
+    return;
+  }
+
+  // ✅ Correct — approve this device permanently
+  approvePinOnThisDevice(pin);
+  errorEl.style.display = 'none';
+  closeModal('verifyModal');
+  sessionStorage.removeItem('_jmp_vpin');
+  sessionStorage.removeItem('_jmp_vphone');
+  setTimeout(() => startLoadingSequence('first'), 350);
+}
+
+document.getElementById('codeInput').addEventListener('keypress', e => {
+  if (e.key === 'Enter') verifyCode();
+});
+
+let attemptCount = 0;
+let lockoutUntil  = 0;
+const MAX_ATTEMPTS = 5;
+const LOCKOUT_MS   = 5 * 60 * 1000;
+
+try {
+  const saved = JSON.parse(sessionStorage.getItem('_jmp_sec') || '{}');
+  attemptCount = saved.attempts || 0;
+  lockoutUntil  = saved.lockout  || 0;
+} catch(e){}
+
+function saveSecurity() {
+  try { sessionStorage.setItem('_jmp_sec', JSON.stringify({ attempts: attemptCount, lockout: lockoutUntil })); } catch(e){}
+}
+
+// ══════════════════════════════════════════════════════
+//  MODALS
+// ══════════════════════════════════════════════════════
+function openPayModal() {
+  document.getElementById('pinModal').classList.add('open');
+  setTimeout(() => document.getElementById('pinInput').focus(), 400);
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+// Enter key triggers verify
+document.getElementById('pinInput').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') verifyPin();
+});
+
+// Block copy-paste inspection tricks
+document.getElementById('pinInput').addEventListener('paste', (e) => {
+  e.preventDefault();
+  const text = (e.clipboardData || window.clipboardData).getData('text');
+  e.target.value = text.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+});
+
+// ══════════════════════════════════════════════════════
+//  DEVICE FINGERPRINT — Uniquely identifies this browser/device
+//  This fingerprint is bound to the PIN on first use.
+//  A second device = different fingerprint = access denied.
+// ══════════════════════════════════════════════════════
+function getDeviceFingerprint() {
+  const raw = [
+    navigator.userAgent,
+    navigator.language,
+    screen.width + 'x' + screen.height,
+    screen.colorDepth,
+    Intl.DateTimeFormat().resolvedOptions().timeZone,
+    navigator.hardwareConcurrency || '',
+    navigator.platform || '',
+  ].join('|');
+  // Simple deterministic hash of device info
+  let hash = 0;
+  for (let i = 0; i < raw.length; i++) {
+    const chr = raw.charCodeAt(i);
+    hash = ((hash << 5) - hash) + chr;
+    hash |= 0;
+  }
+  return Math.abs(hash).toString(36) + raw.length.toString(36);
+}
+
+// ══════════════════════════════════════════════════════
+//  DEVICE LOCK STORAGE
+//  _jmp_dl_<pinHash> = { fingerprint, activatedAt, deviceInfo }
+//  Stored in localStorage — survives browser restart
+// ══════════════════════════════════════════════════════
+function getLockedDevice(pinHash) {
+  try {
+    const key = '_jmp_dl_' + pinHash.substring(0, 16);
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(atob(raw)) : null;
+  } catch(e) { return null; }
+}
+
+function lockPinToDevice(pinHash) {
+  try {
+    const key = '_jmp_dl_' + pinHash.substring(0, 16);
+    const data = {
+      fingerprint: getDeviceFingerprint(),
+      activatedAt: new Date().toISOString(),
+      deviceInfo: navigator.userAgent.substring(0, 80),
+    };
+    localStorage.setItem(key, btoa(JSON.stringify(data)));
+  } catch(e) {}
+}
+
+function isCurrentDevice(lockedData) {
+  return lockedData && lockedData.fingerprint === getDeviceFingerprint();
+}
+
+// ══════════════════════════════════════════════════════
+//  VERIFY PIN — with Device Lock
+// ══════════════════════════════════════════════════════
+async function verifyPin() {
+  const errorEl = document.getElementById('pinError');
+  const input   = document.getElementById('pinInput');
+  const phoneEl = document.getElementById('phoneInput');
+  const pin     = input.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const phone   = phoneEl.value.trim();
+
+  // ── Check lockout ──
+  if (Date.now() < lockoutUntil) {
+    const mins = Math.ceil((lockoutUntil - Date.now()) / 60000);
+    errorEl.style.display = 'block';
+    errorEl.innerHTML = `🔒 Too many failed attempts. Try again in <strong>${mins} minute${mins>1?'s':''}</strong>.`;
+    input.disabled = true;
+    return;
+  } else {
+    input.disabled = false;
+  }
+
+  if (!phone) {
+    errorEl.style.display = 'block';
+    errorEl.textContent = '⚠️ Please enter your WhatsApp number.';
+    phoneEl.focus();
+    return;
+  }
+
+  if (!pin) {
+    errorEl.style.display = 'block';
+    errorEl.textContent = '⚠️ Please enter your access PIN.';
+    return;
+  }
+
+  // ── Show verifying state ──
+  errorEl.style.display = 'none';
+  const btn = document.querySelector('#pinModal .modal-submit');
+  btn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px;"><span style="width:14px;height:14px;border:2px solid rgba(0,0,0,.3);border-top-color:#000;border-radius:50%;display:inline-block;animation:spin .6s linear infinite"></span> Verifying PIN...</span>';
+  btn.disabled = true;
+
+  // ── Validate PIN against phone number ──
+  const validPin = await isValidPin(pin, phone);
+
+  // Small delay for realism
+  await new Promise(r => setTimeout(r, 600));
+
+  btn.innerHTML = '🚀 Unlock My Access';
+  btn.disabled = false;
+
+  if (!validPin) {
+    // ── Wrong PIN ──
+    attemptCount++;
+    saveSecurity();
+    const remaining = MAX_ATTEMPTS - attemptCount;
+
+    if (attemptCount >= MAX_ATTEMPTS) {
+      lockoutUntil = Date.now() + LOCKOUT_MS;
+      saveSecurity();
+      errorEl.style.display = 'block';
+      errorEl.innerHTML = `🔒 <strong>Temporarily locked for 5 minutes</strong>: too many wrong attempts.<br>Contact MTech Concept Solutions on <a href="https://wa.link/88j8u4" target="_blank" style="color:var(--blue)">WhatsApp</a> for help.`;
+      input.value = '';
+      input.disabled = true;
+    } else {
+      errorEl.style.display = 'block';
+      errorEl.innerHTML = `❌ Invalid PIN or phone number. <strong>${remaining} attempt${remaining!==1?'s':''} left</strong>. Use the exact number you gave when purchasing. <a href="https://wa.link/88j8u4" target="_blank" style="color:var(--blue);">Need help?</a>`;
+      input.style.borderColor = 'var(--red)';
+      input.value = '';
+      setTimeout(() => { input.style.borderColor = ''; input.focus(); }, 1500);
+    }
+    return;
+  }
+
+  // ── Valid PIN — show WhatsApp verification step ──
+  attemptCount = 0; lockoutUntil = 0; saveSecurity();
+  errorEl.style.display = 'none';
+  closeModal('pinModal');
+
+  // Store verified PIN+phone for code check
+  sessionStorage.setItem('_jmp_vpin', pin);
+  sessionStorage.setItem('_jmp_vphone', phone);
+
+  setTimeout(() => openVerifyModal(phone, pin), 350);
+}
+
+// ══════════════════════════════════════════════════════
+//  LOADING SEQUENCE — Professional redirect animation
+// ══════════════════════════════════════════════════════
+const loadingStepsFirst = [
+  { text: '🔐 Access PIN verified successfully...', progress: 12 },
+  { text: '🛡️ Binding PIN to your device...', progress: 22 },
+  { text: '🔒 Device lock activated: PIN secured to this device...', progress: 35 },
+  { text: '📚 Loading JAMB question database...', progress: 50 },
+  { text: '⏱️ Preparing your CBT exam environment...', progress: 64 },
+  { text: '📅 Setting up your practice questions...', progress: 76 },
+  { text: '🎯 Configuring your subject combination...', progress: 88 },
+  { text: '✅ All systems ready. Welcome to JAMBMaster Pro!', progress: 100 },
+];
+const loadingStepsReturn = [
+  { text: '🔐 Access PIN recognised...', progress: 20 },
+  { text: '✅ Device verified. Welcome back!', progress: 45 },
+  { text: '📚 Reloading your JAMB question bank...', progress: 68 },
+  { text: '🏆 Launching your practice session...', progress: 90 },
+  { text: '🚀 Ready. Welcome back to JAMBMaster Pro!', progress: 100 },
+];
+
+function startLoadingSequence(type = 'first') {
+  const steps  = type === 'returning' ? loadingStepsReturn : loadingStepsFirst;
+  const screen = document.getElementById('loadingScreen');
+  const stepEl  = document.getElementById('loadingStep');
+  const barEl   = document.getElementById('loadingBar');
+  const badge   = document.getElementById('accessBadge');
+
+  screen.classList.add('show');
+  badge.style.display = 'none';
+  barEl.style.width = '0%';
+  document.body.style.overflow = 'hidden';
+
+  let i = 0;
+  function nextStep() {
+    if (i >= steps.length) {
+      badge.style.display = 'block';
+      setTimeout(() => { window.location.href = APP_URL; }, 1400);
+      // Backup in case the browser or in-app viewer blocks the automatic redirect
+      setTimeout(() => { const l = document.getElementById('openAppLink'); l.href = APP_URL; l.style.display = 'inline-block'; }, 3500);
+      return;
+    }
+    const step = steps[i];
+    stepEl.style.opacity = '0';
+    setTimeout(() => {
+      stepEl.textContent = step.text;
+      stepEl.style.opacity = '1';
+      barEl.style.width = step.progress + '%';
+      i++;
+      setTimeout(nextStep, i === steps.length ? 1200 : 520);
+    }, 180);
+  }
+  nextStep();
+}
+
+// ══════════════════════════════════════════════════════
+//  ANTI-INSPECT / ANTI-HACK MEASURES
+// ══════════════════════════════════════════════════════
+// Disable right-click on PIN modal
+document.getElementById('pinModal').addEventListener('contextmenu', e => e.preventDefault());
+
+// Detect DevTools open (basic detection)
+let devToolsOpen = false;
+setInterval(() => {
+  const threshold = 160;
+  if (window.outerWidth - window.innerWidth > threshold || window.outerHeight - window.innerHeight > threshold) {
+    if (!devToolsOpen) {
+      devToolsOpen = true;
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinInput').blur();
+    }
+  } else { devToolsOpen = false; }
+}, 1000);
+
+// Disable keyboard shortcuts that open DevTools in PIN modal
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('pinModal').classList.contains('open')) {
+    if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C','U'].includes(e.key))) {
+      e.preventDefault();
+    }
+  }
+});
+
+// ══════════════════════════════════════════════════════
+//  FAQ TOGGLE
+// ══════════════════════════════════════════════════════
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ══════════════════════════════════════════════════════
+//  SCROLL REVEAL
+// ══════════════════════════════════════════════════════
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+</script>
+<!-- ════════════════════════════════════════════ FAB HINT ARROW -->
+<div class="fab-hint" id="fabHint" data-tk="kcontact" data-tg="Page" data-tn="Chat tab (bottom right)" onclick="toggleContact()" style="cursor:pointer;">
+  <div class="fab-hint-bubble">Click here to connect</div>
+  <div class="fab-hint-arrow">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#536dfe"/>
+          <stop offset="100%" style="stop-color:#7c4dff"/>
+        </linearGradient>
+      </defs>
+      <line x1="2" y1="16" x2="22" y2="16" stroke="url(#arrowGrad)" stroke-width="3" stroke-linecap="round"/>
+      <polyline points="15,8 24,16 15,24" stroke="url(#arrowGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ CONTACT FAB -->
+<div class="contact-fab" id="contactFab" data-tk="kcontact" data-tg="Page" data-tn="Chat tab (bottom right)">
+  <div class="contact-panel" id="contactPanel">
+
+    <!-- Brand Header -->
+    <div class="contact-panel-header">
+      <div class="cp-logo">🏆</div>
+      <div>
+        <h4>MTech Concept Solutions</h4>
+        <p>Your JAMB Success Partner</p>
+      </div>
+    </div>
+
+    <div class="cp-divider"></div>
+    <div class="cp-label">Connect With Us</div>
+
+    <!-- WhatsApp / Contact -->
+    <a class="cp-link" href="https://wa.link/88j8u4" target="_blank" rel="noopener">
+      <div class="cp-icon wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </div>
+      <div class="cp-text">
+        <strong>Chat with MTech Concept Solutions</strong>
+        <span>Chat with us directly</span>
+        <div><span class="cp-badge" style="background:var(--green);color:#04210f">WhatsApp</span></div>
+      </div>
+      <span class="cp-arrow">›</span>
+    </a>
+
+  </div>
+
+  <!-- FAB Toggle Button -->
+  <button class="contact-fab-btn" onclick="toggleContact()" id="fabBtn" title="Chat with MTech Concept Solutions on WhatsApp">
+    <svg id="fabIcon" width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+  </button>
+</div>
+
+<script>
+function toggleContact() {
+  const panel = document.getElementById('contactPanel');
+  const icon  = document.getElementById('fabIcon');
+  const hint  = document.getElementById('fabHint');
+
+  // Hide hint permanently once interacted
+  hint.classList.add('hidden');
+
+  // Always OPEN the panel when called from the hint or the button
+  const isOpen = panel.classList.toggle('open');
+
+  icon.innerHTML = isOpen
+    ? '<path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="white"/>'
+    : '<path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" fill="white"/>';
+
+  // Scroll FAB into view on mobile just in case
+  document.getElementById('contactFab').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+// Close panel when clicking outside
+document.addEventListener('click', (e) => {
+  const fab = document.getElementById('contactFab');
+  const hint = document.getElementById('fabHint');
+  if (!e.target.isConnected) return; // icon was swapped during this click
+  if (!fab.contains(e.target) && !hint.contains(e.target)) {
+    document.getElementById('contactPanel').classList.remove('open');
+    document.getElementById('fabIcon').innerHTML = '<path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" fill="white"/>';
+  }
+});
+</script>
+<!-- ADMIN AREA (hidden): tap the cup logo in the header 11 times -->
+<style id="admStyle">
+#admRoot,#admRoot *{box-sizing:border-box;font-family:'DM Sans',system-ui,sans-serif;}
+.nav-logo,.nav-logo-icon{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:default;}
+@keyframes admPulse{0%{transform:scale(1)}40%{transform:scale(.86)}100%{transform:scale(1)}}
+.nav-logo-icon.adm-pulse{animation:admPulse .18s ease;}
+#admLock{position:fixed;inset:0;z-index:100000;background:rgba(5,5,15,.9);display:none;align-items:center;justify-content:center;padding:20px;}
+#admLock.show{display:flex;}
+.adm-box{width:100%;max-width:360px;background:#12122a;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px;color:#e8eaf6;}
+.adm-box h3{margin:0 0 6px;font-size:18px;color:#fff;}
+.adm-box p{margin:0 0 14px;font-size:13px;color:#8b8fba;line-height:1.55;}
+.adm-in{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#05050f;color:#fff;font-size:15px;margin-bottom:10px;outline:none;}
+.adm-in:focus{border-color:#00e676;}
+.adm-pw{position:relative;margin-bottom:10px;}
+.adm-pw .adm-in{margin-bottom:0;padding-right:48px;}
+.adm-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:19px;line-height:1;cursor:pointer;padding:9px 10px;color:#c5c9ee;}
+.adm-btn{border:0;border-radius:12px;padding:12px 14px;font-weight:800;font-size:13.5px;cursor:pointer;background:#1f1f3d;color:#e8eaf6;}
+.adm-pri{background:#00e676;color:#04210f;}
+.adm-wide{width:100%;padding:13px;font-size:14px;margin-bottom:8px;}
+.adm-err{color:#ff8a80;font-size:12.5px;min-height:16px;margin-bottom:8px;}
+#admBar{position:fixed;left:8px;right:8px;bottom:8px;z-index:99998;display:none;gap:6px;justify-content:center;background:rgba(18,18,42,.97);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:8px;box-shadow:0 10px 40px rgba(0,0,0,.5);}
+#admBar.show{display:flex;}
+#admBar .adm-btn{flex:1;padding:12px 4px;font-size:12.5px;white-space:nowrap;}
+#admBar .adm-btn.on{background:#00e676;color:#04210f;}
+#admBar .adm-pub{flex:1.3;background:linear-gradient(180deg,#7dffb6,#00e676 50%,#00c853);color:#04210f;}
+.adm-sheet{position:fixed;left:0;right:0;bottom:0;max-height:78vh;z-index:99999;background:#0d0d1f;border-top:1px solid rgba(255,255,255,.18);border-radius:18px 18px 0 0;padding:16px 16px 96px;overflow:auto;display:none;color:#e8eaf6;}
+.adm-sheet.show{display:block;}
+.adm-sheet h4{margin:16px 0 8px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#00e676;}
+.adm-sheet h3{margin:0;font-size:16px;color:#fff;}
+.adm-hint{font-size:12.5px;color:#8b8fba;line-height:1.55;margin:6px 0 10px;}
+.adm-ok{color:#00e676;font-weight:700;}
+.adm-det{margin:10px 0;background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px;font-size:12.5px;color:#c5cae9;}
+.adm-det summary{cursor:pointer;font-weight:700;color:#fff;}
+.adm-det ol{margin:8px 0 0 18px;padding:0;line-height:1.7;}
+.adm-lab{display:block;font-size:11.5px;color:#8b8fba;margin:8px 0 4px;}
+.adm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13.5px;line-height:1.35;}
+.adm-row input{width:44px;height:24px;flex:none;accent-color:#00e676;}
+#admToast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:100001;background:#00e676;color:#04210f;padding:10px 16px;border-radius:12px;font-weight:800;font-size:13px;display:none;max-width:90%;text-align:center;}
+body.adm-open{padding-bottom:110px;}
+body.adm-edit [data-eid]{outline:1.5px dashed rgba(0,230,118,.6);outline-offset:2px;cursor:text;min-width:12px;}
+body.adm-edit .reveal{opacity:1!important;transform:none!important;}
+body:not(.adm-open) [data-off]{display:none!important;}
+body.adm-open [data-off]{opacity:.35;outline:2px dashed #ff5252;}
+</style>
+<div id="admRoot">
+  <div id="admLock"><div class="adm-box" id="admBox"></div></div>
+  <div class="adm-sheet" id="admSheet"></div>
+  <div class="adm-sheet" id="admSettings"></div>
+  <div id="admBar">
+    <button class="adm-btn" id="admBEdit" type="button">✏️ Edit text</button>
+    <button class="adm-btn" id="admBTog" type="button">👁 Show/Hide</button>
+    <button class="adm-btn adm-pub" id="admBDown" type="button">⬇️ Download</button>
+    <button class="adm-btn" id="admBPub" type="button" style="display:none">🚀 Publish</button>
+    <button class="adm-btn" id="admBSet" type="button">⚙️</button>
+    <button class="adm-btn" id="admBExit" type="button">✖</button>
+  </div>
+  <div id="admToast"></div>
+</div>
+<script id="admScript">
+(function(){
+'use strict';
+var LS='jmp_adm_state_v1',CK='jmp_adm_cred_v1',TRY='jmp_adm_try_v1',GH='jmp_gh_cfg_v1';
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
+var orig={};$$('[data-eid]').forEach(function(e){orig[e.getAttribute('data-eid')]=e.innerHTML;});
+function clean(h){var t=document.createElement('template');t.innerHTML=h;$$('script,style,iframe,object,embed,link,meta',t.content).forEach(function(n){n.remove();});$$('*',t.content).forEach(function(n){Array.prototype.slice.call(n.attributes).forEach(function(a){if(/^on/i.test(a.name))n.removeAttribute(a.name);});});return t.innerHTML;}
+function readState(){try{var s=JSON.parse(lsGet(LS));if(s&&typeof s==='object')return {t:s.t||{},off:Array.isArray(s.off)?s.off:null};}catch(e){}return {t:{},off:null};}
+var state=readState();
+function setOff(list){var set={};list.forEach(function(k){set[k]=1;});$$('[data-tk]').forEach(function(e){if(set[e.getAttribute('data-tk')])e.setAttribute('data-off','1');else e.removeAttribute('data-off');});}
+function offKeys(){var o={};$$('[data-tk][data-off]').forEach(function(e){o[e.getAttribute('data-tk')]=1;});return Object.keys(o);}
+Object.keys(state.t).forEach(function(id){var el=$('[data-eid="'+id+'"]');if(el&&orig[id]===state.t[id].o)el.innerHTML=state.t[id].h;});
+if(state.off)setOff(state.off);
+
+/* ---------- helpers ---------- */
+var toastT;function toast(m,long){var t=$('#admToast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(function(){t.style.display='none';},long?6500:3200);}
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');}
+function unhex(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;}
+function derive(pw,saltHex){return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',salt:unhex(saltHex),iterations:150000,hash:'SHA-256'},k,256);}).then(hex);}
+function getCred(){var c=lsGet(CK);if(c)return c;var m=$('meta[name="adm-cred"]');return (m&&m.getAttribute('content'))||'';}
+function newCred(pw){var s=hex(crypto.getRandomValues(new Uint8Array(16)));return derive(pw,s).then(function(h){return s+':'+h;});}
+function b64enc(str){var by=new TextEncoder().encode(str),bin='';for(var i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(bin);}
+function b64dec(b){var bin=atob(b.replace(/\s/g,'')),by=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return new TextDecoder().decode(by);}
+function eyes(root){$$('.adm-eye',root).forEach(function(b){b.onclick=function(){var i=$('#'+b.getAttribute('data-for'),root),sh=i.type==='password';i.type=sh?'text':'password';b.textContent=sh?'🙈':'👁';i.focus();};});}
+function pw(id,ph,ac){return '<div class="adm-pw"><input class="adm-in" id="'+id+'" type="password" autocomplete="'+ac+'" placeholder="'+ph+'"><button type="button" class="adm-eye" data-for="'+id+'" aria-label="Show or hide">👁</button></div>';}
+
+/* ---------- lock screen ---------- */
+var lock=$('#admLock'),box=$('#admBox');
+function showBox(h){box.innerHTML=h;eyes(box);lock.classList.add('show');var i=$('input',box);if(i)setTimeout(function(){i.focus();},50);}
+function closeBox(){lock.classList.remove('show');box.innerHTML='';}
+function setErr(m){var e=$('.adm-err',box);if(e)e.textContent=m;}
+function createBox(title,msg,signedIn){
+  showBox('<h3>'+title+'</h3><p>'+msg+'</p>'+pw('admP1','Password (6 or more characters)','new-password')+'<div class="adm-err"></div><button class="adm-btn adm-pri adm-wide" id="admSet" type="button">Save password</button><button class="adm-btn adm-wide" id="admCancel" type="button">Cancel</button>');
+  $('#admCancel').onclick=closeBox;
+  function go(){var a=$('#admP1').value;if(a.length<6){setErr('Use at least 6 characters.');return;}
+    newCred(a).then(function(c){lsSet(CK,c);closeBox();toast(signedIn?'Password changed.':'Password created.');if(!signedIn)enter();});}
+  $('#admSet').onclick=go;$('#admP1').onkeydown=function(e){if(e.key==='Enter')go();};
+}
+function openLock(){
+  if(!window.crypto||!crypto.subtle){toast('Admin needs a secure (https) page.');return;}
+  if(!getCred()){createBox('Create your admin password','Pick a password you will remember. Tap the eye to see what you type.',false);return;}
+  showBox('<h3>Admin</h3><p>Enter your password.</p>'+pw('admPw','Password','current-password')+'<div class="adm-err"></div><button class="adm-btn adm-pri adm-wide" id="admGo" type="button">Unlock</button><button class="adm-btn adm-wide" id="admCancel" type="button">Cancel</button>');
+  $('#admCancel').onclick=closeBox;
+  function go(){
+    var tr={};try{tr=JSON.parse(lsGet(TRY))||{};}catch(e){}
+    if(tr.until&&Date.now()<tr.until){setErr('Too many attempts. Try again in '+Math.ceil((tr.until-Date.now())/60000)+' min.');return;}
+    var c=getCred().split(':');
+    derive($('#admPw').value,c[0]).then(function(h){
+      if(h===c[1]){lsSet(TRY,'{}');closeBox();enter();}
+      else{tr.n=(tr.n||0)+1;if(tr.n>=5){tr={n:0,until:Date.now()+300000};}lsSet(TRY,JSON.stringify(tr));setErr(tr.until?'Too many attempts. Locked for 5 minutes.':'Wrong password. '+(5-tr.n)+' attempts left.');}
+    }).catch(function(){setErr('Could not check the password here.');});
+  }
+  $('#admGo').onclick=go;$('#admPw').onkeydown=function(e){if(e.key==='Enter')go();};
+}
+
+/* ---------- admin mode ---------- */
+var editing=false,dirty=false,bar=$('#admBar'),sheet=$('#admSheet'),sett=$('#admSettings');
+function refreshBar(){var c=ghCfg();$('#admBPub').style.display=(c.token&&c.owner&&c.repo)?'':'none';}
+function enter(){document.body.classList.add('adm-open');bar.classList.add('show');refreshBar();}
+function closeSheets(){sheet.classList.remove('show');sett.classList.remove('show');}
+function exit(){
+  if(dirty&&!window.confirm('You have changes that are not published. Exit anyway?'))return;
+  setEdit(false);closeSheets();bar.classList.remove('show');document.body.classList.remove('adm-open');dirty=false;
+}
+function setEdit(on){
+  editing=on;document.body.classList.toggle('adm-edit',on);$('#admBEdit').classList.toggle('on',on);$('#admBEdit').textContent=on?'✏️ Editing':'✏️ Edit text';
+  $$('[data-eid]').forEach(function(e){if(on){e.setAttribute('contenteditable','true');e.setAttribute('spellcheck','false');}else{e.removeAttribute('contenteditable');e.removeAttribute('spellcheck');}});
+  if(on)closeSheets();
+}
+document.addEventListener('click',function(e){
+  if(!editing)return;var t=e.target;if(t.closest&&t.closest('#admRoot'))return;
+  if(t.closest&&t.closest('a,button,[onclick],.faq-q,.nav-logo-icon')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}
+},true);
+document.addEventListener('keydown',function(e){if(editing&&e.key==='Enter'&&e.target.closest&&e.target.closest('[data-eid]'))e.preventDefault();},true);
+document.addEventListener('paste',function(e){
+  if(!editing)return;var t=e.target.closest&&e.target.closest('[data-eid]');if(!t)return;
+  e.preventDefault();var tx=((e.clipboardData||window.clipboardData).getData('text/plain')||'').replace(/\s*\n\s*/g,' ');document.execCommand('insertText',false,tx);
+},true);
+document.addEventListener('input',function(e){if(editing&&e.target.closest&&e.target.closest('[data-eid]'))dirty=true;});
+
+function label(e){var n=e.getAttribute('data-tn');if(n)return n;var q=$('.faq-q',e)||$('.problem-title',e)||$('.sol-title',e)||$('.stat-l',e)||e;var t=(q.textContent||'').replace(/\s+/g,' ').trim();return t.length>46?t.slice(0,44)+'...':t;}
+function buildSheet(){
+  var groups={},order=[],seen={};
+  $$('[data-tk]').forEach(function(e){var k=e.getAttribute('data-tk');if(seen[k])return;seen[k]=1;var g=e.getAttribute('data-tg')||'Other';if(!groups[g]){groups[g]=[];order.push(g);}groups[g].push({k:k,n:label(e),off:e.hasAttribute('data-off')});});
+  var h='<h3>Show or hide parts of the page</h3><p class="adm-hint">Switch on to show, off to hide. Hidden parts look faded here, but visitors will not see them. Tap Publish when you are done.</p>';
+  order.forEach(function(g){h+='<h4>'+g+'</h4>';groups[g].forEach(function(it){h+='<label class="adm-row"><span>'+it.n.replace(/</g,'&lt;')+'</span><input type="checkbox" data-k="'+it.k+'"'+(it.off?'':' checked')+'></label>';});});
+  h+='<button class="adm-btn adm-wide" id="admShClose" type="button" style="margin-top:16px">Close</button>';
+  sheet.innerHTML=h;$$('input[data-k]',sheet).forEach(function(c){c.onchange=function(){var off=offKeys().filter(function(x){return x!==c.getAttribute('data-k');});if(!c.checked)off.push(c.getAttribute('data-k'));setOff(off);dirty=true;};});
+  $('#admShClose').onclick=function(){sheet.classList.remove('show');};
+}
+function changes(){var t={};$$('[data-eid]').forEach(function(e){var id=e.getAttribute('data-eid'),h=clean(e.innerHTML);if(h!==orig[id])t[id]={o:orig[id],h:h};});return {t:t,off:offKeys()};}
+function saveLocal(){var c=changes();state=c;lsSet(LS,JSON.stringify(c));return c;}
+function buildPage(srcText,c){
+  var doc=new DOMParser().parseFromString(srcText,'text/html');
+  Object.keys(c.t).forEach(function(id){var el=doc.querySelector('[data-eid="'+id+'"]');if(el)el.innerHTML=c.t[id].h;});
+  var off={};c.off.forEach(function(k){off[k]=1;});
+  Array.prototype.forEach.call(doc.querySelectorAll('[data-tk]'),function(e){if(off[e.getAttribute('data-tk')])e.setAttribute('data-off','1');else e.removeAttribute('data-off');});
+  var m=doc.querySelector('meta[name="adm-cred"]'),cr=getCred();if(m&&cr)m.setAttribute('content',cr);
+  var dt=(srcText.match(/^\s*<!DOCTYPE[^>]*>/i)||['<!DOCTYPE html>'])[0];
+  return dt+'\n'+doc.documentElement.outerHTML;
+}
+
+/* ---------- GitHub publishing ---------- */
+function detect(host,pathname){
+  var m=/^([^.]+)\.github\.io$/i.exec(host||'');if(!m)return {};
+  var parts=(pathname||'/').split('/').filter(Boolean),owner=m[1],repo=owner+'.github.io',path='index.html';
+  if(parts.length&&parts[0].indexOf('.')<0)repo=parts[0];
+  var last=parts[parts.length-1];if(last&&/\.html?$/i.test(last))path=parts.slice(repo===owner+'.github.io'?0:1).join('/');
+  return {owner:owner,repo:repo,path:path||'index.html'};
+}
+window.admDetect=detect;
+function ghCfg(){var c={};try{c=JSON.parse(lsGet(GH))||{};}catch(e){}var d=detect(location.hostname,location.pathname);return {owner:c.owner||d.owner||'',repo:c.repo||d.repo||'',path:c.path||d.path||'index.html',branch:c.branch||'',token:c.token||''};}
+function enc(p){return p.split('/').map(encodeURIComponent).join('/');}
+function gh(path,opt,tok){opt=opt||{};opt.headers=Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer '+(tok||ghCfg().token),'X-GitHub-Api-Version':'2022-11-28'},opt.headers||{});
+  return fetch('https://api.github.com'+path,opt).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(j.message||('HTTP '+r.status));e.status=r.status;throw e;}return j;});});}
+function ghError(e){return e.status===401?'GitHub did not accept the key. Check it in Settings.':e.status===403?'The key needs permission: Contents, Read and write.':e.status===404?'GitHub could not find the repository or page file. Check Settings.':e.status===409||e.status===422?'The page changed while you were editing. Tap Publish again.':'Could not publish: '+(e.message||'network problem');}
+function publish(){
+  var c=ghCfg();
+  if(!c.token||!c.owner||!c.repo){toast('Connect GitHub once to publish.');openSettings();return;}
+  var ch=saveLocal();toast('Publishing...');
+  var cp='/repos/'+c.owner+'/'+c.repo+'/contents/'+enc(c.path),ref=c.branch?'?ref='+encodeURIComponent(c.branch):'';
+  gh(cp+ref).then(function(f){
+    var out=buildPage(b64dec(f.content),ch),body={message:'Update page from admin',content:b64enc(out),sha:f.sha};if(c.branch)body.branch=c.branch;
+    return gh(cp,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  }).then(function(){dirty=false;toast('Published! Everyone will see it in about a minute.',true);}).catch(function(e){toast(ghError(e),true);});
+}
+function openSettings(){
+  var c=ghCfg(),connected=!!(c.token&&c.owner&&c.repo);
+  sett.innerHTML='<h3>Settings</h3><h4>Put the downloaded page online</h4>'+'<details class="adm-det" open><summary>Upload steps (works on any host)</summary><ol><li>Tap <b>Download</b> on the bar. You get <b>index.html</b>.</li><li><b>GitHub:</b> open your repository, tap <b>Add file</b>, <b>Upload files</b>, choose index.html, then <b>Commit changes</b>. It replaces the old page.</li><li><b>Cloudflare Pages:</b> open your project, tap <b>Create deployment</b> (or Upload assets), upload the file, then deploy.</li><li>Wait about a minute, then refresh your page.</li></ol></details><h4>Or publish in one tap (optional)</h4>'+
+   '<p class="adm-hint">'+(connected?'<span class="adm-ok">Connected</span> to '+c.owner+'/'+c.repo+' ('+c.path+'). Tap Publish on the bar to update the live page.':'Paste your GitHub key once. After that, Publish updates the live page for everyone.')+'</p>'+
+   '<label class="adm-lab">GitHub key</label>'+pw('ghTok','Paste your GitHub key','off')+
+   '<details class="adm-det"><summary>Details (usually filled in for you)</summary>'+
+   '<label class="adm-lab">GitHub username</label><input class="adm-in" id="ghOwner" value="'+c.owner+'">'+
+   '<label class="adm-lab">Repository name</label><input class="adm-in" id="ghRepo" value="'+c.repo+'">'+
+   '<label class="adm-lab">Page file</label><input class="adm-in" id="ghPath" value="'+c.path+'">'+
+   '<label class="adm-lab">Branch (leave empty for default)</label><input class="adm-in" id="ghBranch" value="'+c.branch+'"></details>'+
+   '<button class="adm-btn adm-pri adm-wide" id="ghSave" type="button">'+(connected?'Update connection':'Connect')+'</button>'+
+   '<details class="adm-det"><summary>How to get the GitHub key</summary><ol><li>On github.com, tap your picture, then <b>Settings</b>.</li><li>Scroll to <b>Developer settings</b>, then <b>Personal access tokens</b>, then <b>Fine-grained tokens</b>.</li><li>Tap <b>Generate new token</b> and name it "page admin".</li><li>Under Repository access choose <b>Only select repositories</b> and pick the repository of this page.</li><li>Under Permissions, set <b>Contents</b> to <b>Read and write</b>.</li><li>Generate the token, copy it, and paste it above.</li></ol></details>'+
+   '<h4>More</h4><button class="adm-btn adm-wide" id="stPass" type="button">Change password</button><button class="adm-btn adm-wide" id="stDown" type="button">Download the updated page</button><button class="adm-btn adm-wide" id="stDisc" type="button">Disconnect GitHub</button><button class="adm-btn adm-wide" id="stClose" type="button">Close</button>';
+  eyes(sett);sheet.classList.remove('show');sett.classList.add('show');
+  $('#stClose').onclick=function(){sett.classList.remove('show');};
+  $('#ghSave').onclick=function(){
+    var tok=$('#ghTok').value.trim()||c.token,o=$('#ghOwner').value.trim(),r=$('#ghRepo').value.trim(),p=$('#ghPath').value.trim()||'index.html',b=$('#ghBranch').value.trim();
+    if(!tok){toast('Paste your GitHub key first.');return;}if(!o||!r){toast('Add your username and repository name.');return;}
+    toast('Checking...');
+    gh('/repos/'+o+'/'+r,{},tok).then(function(repo){
+      if(repo.permissions&&repo.permissions.push===false)throw {status:403,message:'no write'};
+      var br=b||repo.default_branch||'';
+      return gh('/repos/'+o+'/'+r+'/contents/'+enc(p)+(br?'?ref='+encodeURIComponent(br):''),{},tok).then(function(){
+        lsSet(GH,JSON.stringify({owner:o,repo:r,path:p,branch:b,token:tok}));refreshBar();toast('Connected. Publish is ready.');openSettings();
+      });
+    }).catch(function(e){toast(ghError(e),true);});
+  };
+  $('#stPass').onclick=function(){sett.classList.remove('show');createBox('Change password','Choose a new password.',true);};
+  $('#stDown').onclick=downloadBackup;
+  $('#stDisc').onclick=function(){try{localStorage.removeItem(GH);}catch(e){}refreshBar();toast('Disconnected.');openSettings();};
+}
+function downloadBackup(){
+  var ch=saveLocal();
+  fetch(location.href.split('#')[0],{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(txt){
+    var blob=new Blob([buildPage(txt,ch)],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);dirty=false;toast('Downloaded as index.html. Upload it to GitHub or Cloudflare to publish.',true);
+  }).catch(function(){toast('Open your live website address in Chrome, then tap Download.',true);});
+}
+$('#admBEdit').onclick=function(){setEdit(!editing);};
+$('#admBTog').onclick=function(){setEdit(false);sett.classList.remove('show');buildSheet();sheet.classList.add('show');};
+$('#admBPub').onclick=publish;
+$('#admBDown').onclick=downloadBackup;
+$('#admBSet').onclick=function(){setEdit(false);openSettings();};
+$('#admBExit').onclick=exit;
+
+/* ---------- 11 taps on the cup logo ---------- */
+var logo=$('.nav-logo')||$('.nav-logo-icon'),icon=$('.nav-logo-icon'),taps=0,last=0;
+if(logo)logo.addEventListener('click',function(){
+  var n=Date.now();taps=(n-last<2500)?taps+1:1;last=n;
+  if(icon){icon.classList.remove('adm-pulse');void icon.offsetWidth;icon.classList.add('adm-pulse');}
+  if(taps>=11){taps=0;openLock();}
+});
+/* backup way in: open the page address with #admin on the end */
+function hashOpen(){if(location.hash==='#admin'){history.replaceState(null,'',location.pathname+location.search);openLock();}}
+window.addEventListener('hashchange',hashOpen);hashOpen();
+})();
+</script>
+
+</body>
+</html>
